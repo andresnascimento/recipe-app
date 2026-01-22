@@ -1,3 +1,7 @@
+// The controller is responsible to orchestrate the comunication between view and model
+// It holds the application logic.
+// Handles the UI events and dispatches tasks to model and view
+
 import '../sass/main.scss';
 
 const recipeContainer = document.querySelector('.recipe');
