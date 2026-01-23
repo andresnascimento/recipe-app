@@ -1,6 +1,8 @@
 // The model file holds all the business logic, state management, and http library of the application
 // It recieve instructions from the controller and send data to the controller
 // It does not know the existence of the view
+import { API_URL } from './config.js';
+import { getJSON } from './helpers.js';
 
 export const state = {
   // contains the recipe that the controller will use
@@ -9,15 +11,12 @@ export const state = {
 
 export const loadRecipe = async function (id) {
   try {
-    const res = await fetch(
-      `https://forkify-api.jonas.io/api/v2/recipes/${id}`
-    );
-    const data = await res.json();
-    // uses the API error response to display a more meaningful error message
-    if (!res.ok) throw new Error(`${data.message} (${res.status})`);
+    //uses the function from helpers and pass the variable from config + id (that will be added in the controller file)
+    const data = await getJSON(`${API_URL}/${id}`);
 
     const { recipe } = data.data; // this is the same as writing: let recipe = data.data.recipe; But using destructuring
-    // the code bellow was done to change the name of keys using underscore
+
+    // the code bellow was done to create an object changing the name of keys using underscore
     state.recipe = {
       id: recipe.id,
       title: recipe.title,
@@ -28,9 +27,7 @@ export const loadRecipe = async function (id) {
       cookingTime: recipe.cooking_time,
       ingredients: recipe.ingredients,
     };
-
-    console.log(state.recipe);
   } catch (err) {
-    alert(err);
+    console.error(`deu o seguinte erro: ${err}`);
   }
 };

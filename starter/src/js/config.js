@@ -1,0 +1,7 @@
+// the config file has all the const variables that will be used across the project
+// this allows us to change the data
+// the only variables here are the ones responsible for defining
+// some important data used in the application
+
+export const API_URL = `https://forkify-api.jonas.io/api/v2/recipes/`; // using upperCase to indicate that this will not change
+export const TIME_OUT_SEC = 10;
