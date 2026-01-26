@@ -116,6 +116,15 @@ class RecipeView {
           </a>
         </div>`;
   }
+  // this function uses the Publisher-Subscriber method to handler events inside the view context
+  // we use a method to add event listeners and call callback functions so we don't manipulate DOOM elements
+  // inside the controller file, also we don't add business logic inside the view context.
+  // So the controller holds the functions user in the event listener and the view adds the event handler.
+  addHandlerRender(handler) {
+    ['hashchange', 'load'].forEach(event =>
+      window.addEventListener(event, handler)
+    );
+  }
   #generateMarkupIngredient(ing) {
     return `
         <li class="recipe__ingredient">

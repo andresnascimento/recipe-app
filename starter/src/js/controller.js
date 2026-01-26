@@ -40,6 +40,12 @@ const controlRecipe = async function () {
 // window.addEventListener('hashchange', showRecipe); // listen to the changes on the urls´s #
 // window.addEventListener('load', showRecipe); // execute the function on load to show the recipe
 // better way to handle different events triggering the same function:
-['hashchange', 'load'].forEach(event =>
-  window.addEventListener(event, controlRecipe)
-);
+// ['hashchange', 'load'].forEach(event =>
+//   window.addEventListener(event, controlRecipe)
+// );
+
+// create an init function so it is called right at the beginning
+const init = function () {
+  recipeView.addHandlerRender(controlRecipe);
+};
+init();
