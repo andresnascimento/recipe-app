@@ -20,6 +20,9 @@ const controlRecipe = async function () {
     const id = window.location.hash.slice(1); // get the # from the url
     if (!id) return;
     recipeView.renderSpinner();
+    // update results view to mark selected search result
+    resultsView.update(model.getSearchResultsPage());
+
     // 1 - loading recipe
     // this is an async function, so it returns a promise. Use the await keyword
     await model.loadRecipe(id);
@@ -73,7 +76,8 @@ const controlServings = function (newServings) {
   // update recipe servings (in state)
   model.updateServings(newServings);
   // update the recipe view
-  recipeView.render(model.state.recipe);
+  // recipeView.render(model.state.recipe);
+  recipeView.update(model.state.recipe);
 };
 
 // create an init function so it is called right at the beginning
