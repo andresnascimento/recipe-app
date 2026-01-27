@@ -11,9 +11,9 @@ import resultsView from './views/resultsView.js';
 import paginationView from './views/paginationView.js';
 
 // Vite code to keep the page state after saving changes
-if (import.meta.hot) {
-  import.meta.hot.accept();
-}
+// if (import.meta.hot) {
+//   import.meta.hot.accept();
+// }
 
 const controlRecipe = async function () {
   try {
@@ -54,15 +54,24 @@ const controlSearchResults = async function () {
     resultsView.render(model.getSearchResultsPage());
 
     // render pagination buttons
-    // paginationView.render(model.state.search);
+    paginationView.render(model.state.search);
   } catch (err) {
-    console.log('erro no controSearchResults:', err);
+    console.log('erro no controlSearchResults:', err);
   }
+};
+
+// control the pagination
+const controlPagination = function (goToPage) {
+  // render results
+  resultsView.render(model.getSearchResultsPage(goToPage));
+  // render pagination buttons
+  paginationView.render(model.state.search);
 };
 
 // create an init function so it is called right at the beginning
 const init = function () {
   recipeView.addHandlerRender(controlRecipe);
   searchView.addHandlerSearch(controlSearchResults);
+  paginationView.addHandlerClick(controlPagination);
 };
 init();
