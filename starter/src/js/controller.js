@@ -68,9 +68,18 @@ const controlPagination = function (goToPage) {
   paginationView.render(model.state.search);
 };
 
+// increase or decrease servings
+const controlServings = function (newServings) {
+  // update recipe servings (in state)
+  model.updateServings(newServings);
+  // update the recipe view
+  recipeView.render(model.state.recipe);
+};
+
 // create an init function so it is called right at the beginning
 const init = function () {
   recipeView.addHandlerRender(controlRecipe);
+  recipeView.addHandlerUpdateServings(controlServings);
   searchView.addHandlerSearch(controlSearchResults);
   paginationView.addHandlerClick(controlPagination);
 };
