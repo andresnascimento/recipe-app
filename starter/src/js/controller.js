@@ -6,19 +6,14 @@ import '../sass/main.scss'; // vite
 
 import * as model from './model.js';
 import recipeView from './views/recipeView.js';
+import searchView from './views/searchView.js';
+import resultsView from './views/resultsView.js';
+import paginationView from './views/paginationView.js';
 
-// const timeout = function (s) {
-//   return new Promise(function (_, reject) {
-//     setTimeout(function () {
-//       reject(new Error(`Request took too long! Timeout after ${s} second`));
-//     }, s * 1000);
-//   });
-// };
-
-// NEW API URL (instead of the one shown in the video)
-// https://forkify-api.jonas.io
-
-///////////////////////////////////////
+// Vite code to keep the page state after saving changes
+// if (import.meta.hot) {
+//   import.meta.hot.accept();
+// }
 
 const controlRecipe = async function () {
   try {
@@ -33,7 +28,9 @@ const controlRecipe = async function () {
     // pass the data from the model into the class 'recipeView' from the view file
     recipeView.render(model.state.recipe);
   } catch (err) {
-    alert(err);
+    console.log('erro no controlRecipe:', err);
+    console.log(model.state.recipe);
+    recipeView.renderError();
   }
 };
 
@@ -44,8 +41,37 @@ const controlRecipe = async function () {
 //   window.addEventListener(event, controlRecipe)
 // );
 
+const controlSearchResults = async function () {
+  try {
+    resultsView.renderSpinner();
+    // get search query
+    const query = searchView.getQuery();
+    if (!query) return;
+    // load search data
+    await model.loadSearchResults(query);
+    // render results
+    // pass in the render() only the page * 10 items from data array
+    resultsView.render(model.getSearchResultsPage());
+
+    // render pagination buttons
+    paginationView.render(model.state.search);
+  } catch (err) {
+    console.log('erro no controlSearchResults:', err);
+  }
+};
+
+// control the pagination
+const controlPagination = function (goToPage) {
+  // render results
+  resultsView.render(model.getSearchResultsPage(goToPage));
+  // render pagination buttons
+  paginationView.render(model.state.search);
+};
+
 // create an init function so it is called right at the beginning
 const init = function () {
   recipeView.addHandlerRender(controlRecipe);
+  searchView.addHandlerSearch(controlSearchResults);
+  paginationView.addHandlerClick(controlPagination);
 };
 init();
