@@ -6,6 +6,7 @@ class AddRecipeView extends View {
   _overlay = document.querySelector('.overlay');
   _btnOpen = document.querySelector('.nav__btn--add-recipe');
   _btnClose = document.querySelector('.btn--close-modal');
+  _message = 'Recipe was successfully uploaded!';
 
   //the controller does not need to be included in order to show the window
   // so there is no need to add this handler in the controller file.
@@ -16,19 +17,19 @@ class AddRecipeView extends View {
     this._addHandlerHideWindow();
   }
 
-  // cretate a method to pass on the handler so you can bind() the this keyword and point it to the current object
-  _toogleWindow() {
+  // create a method to pass on the handler so you can bind() the this keyword and point it to the current object
+  _toggleWindow() {
     this._overlay.classList.toggle('hidden');
     this._window.classList.toggle('hidden');
   }
 
   _addHandlerShowWindow() {
-    this._btnOpen.addEventListener('click', this._toogleWindow.bind(this));
+    this._btnOpen.addEventListener('click', this._toggleWindow.bind(this));
   }
 
   _addHandlerHideWindow() {
-    this._btnClose.addEventListener('click', this._toogleWindow.bind(this));
-    this._overlay.addEventListener('click', this._toogleWindow.bind(this));
+    this._btnClose.addEventListener('click', this._toggleWindow.bind(this));
+    this._overlay.addEventListener('click', this._toggleWindow.bind(this));
   }
 
   addHandlerUpload(handler) {

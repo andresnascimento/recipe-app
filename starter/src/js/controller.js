@@ -11,6 +11,7 @@ import resultsView from './views/resultsView.js';
 import paginationView from './views/paginationView.js';
 import bookmarksView from './views/bookmarkView.js';
 import addRecipeView from './views/addRecipeView.js';
+import { MODAL_CLOSE_SEC } from './config.js';
 
 // Vite code to keep the page state after saving changes
 // if (import.meta.hot) {
@@ -102,8 +103,29 @@ const controlBookmarks = function () {
   bookmarksView.render(model.state.bookmarks);
 };
 
-const controlAddRecipe = function (newRecipe) {
-  console.log(newRecipe);
+const controlAddRecipe = async function (newRecipe) {
+  try {
+    // show loading spinner
+    addRecipeView.renderSpinner();
+    // upload data
+    await model.uploadRecipe(newRecipe);
+
+    // render recipe
+    recipeView.render(model.state.recipe);
+    // success message
+    addRecipeView.renderMessage();
+    // render bookmark view
+    bookmarksView.render(model.state.bookmarks);
+    // change the ID in the url
+    window.history.pushState(null, '', `#${model.state.recipe.id}`);
+    // close dialog
+    setTimeout(function () {
+      addRecipeView._toggleWindow();
+    }, MODAL_CLOSE_SEC * 1000);
+  } catch (err) {
+    console.error(err);
+    addRecipeView.renderError(err.message);
+  }
 };
 
 // create an init function so it is called right at the beginning
